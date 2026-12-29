@@ -1,0 +1,19 @@
+{
+  "name": "pace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PACE — Take control of your day. A personal productivity operating system.",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:client": "vite",
+    "dev:server": "node server/index.js",
+    "build": "tsc -b && vite build",
+    "start": "node server/index.js",
+    "typecheck": "tsc -b --noEmit false --emitDeclarationOnly false && tsc -p tsconfig.app.json --noEmit",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
