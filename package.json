@@ -10,7 +10,7 @@
     "dev:server": "node server/index.js",
     "build": "tsc -b && vite build",
     "start": "node server/index.js",
-    "typecheck": "tsc -b --noEmit false --emitDeclarationOnly false && tsc -p tsconfig.app.json --noEmit",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
   "engines": {
