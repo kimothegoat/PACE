@@ -67,14 +67,14 @@ export const api = {
   deleteCommitment: (id: string) =>
     request<void>(`/commitments/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
-  autoSchedule: (date: string) =>
+  autoSchedule: (date: string, sampleCommitments: Commitment[] = []) =>
     request<{
       date: string
       method: string
       placed: { id: string; title: string; start: string; durationMin: number }[]
       unscheduled: { id: string; title: string; reason: string }[]
       tasks: Task[]
-    }>('/planner/schedule', { method: 'POST', body: JSON.stringify({ date }) }),
+    }>('/planner/schedule', { method: 'POST', body: JSON.stringify({ date, sampleCommitments }) }),
 
   completeLesson: (payload: { lessonId: string; category: string; score?: number | null; minutes?: number }) =>
     request<{ french: PaceState['french'] }>(`/french/lessons/${encodeURIComponent(payload.lessonId)}/complete`, {
