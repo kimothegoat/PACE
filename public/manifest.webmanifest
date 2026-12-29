@@ -1,0 +1,41 @@
+{
+  "name": "PACE — Take control of your day",
+  "short_name": "PACE",
+  "description": "PACE is your personal operating system for daily routines, French learning, fitness and focused study.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "categories": ["productivity", "lifestyle", "education"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Dashboard", "url": "/" },
+    { "name": "AI Planner", "url": "/planner" },
+    { "name": "French Academy", "url": "/french" },
+    { "name": "PACE Assistant", "url": "/assistant" }
+  ]
+}
