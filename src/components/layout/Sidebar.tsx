@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { Settings2 } from 'lucide-react'
 import { NAV_ITEMS } from './nav'
 import { PaceLogo } from '@/components/ui/Logo'
+import { InstallButton } from './InstallButton'
 import { useApp } from '@/state/AppContext'
 import { initials } from '@/lib/dates'
 
@@ -52,6 +53,10 @@ export function Sidebar({ onOpenSettings }: { onOpenSettings: () => void }) {
           )
         })}
       </nav>
+
+      <div className="px-3 pb-3">
+        <InstallButton />
+      </div>
 
       <div className="border-t border-line-soft p-3">
         <button

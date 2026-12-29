@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { ToastProvider } from '@/components/ui/Toast'
 import { AppProvider } from '@/state/AppContext'
+import { initInstallPrompt } from '@/lib/pwa'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -18,6 +19,9 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+// PWA: capture the desktop install prompt as early as possible.
+initInstallPrompt()
 
 // PWA: register the offline-first service worker in production builds.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
