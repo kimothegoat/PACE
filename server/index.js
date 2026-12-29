@@ -289,9 +289,24 @@ api.delete('/commitments/:id', (req, res) => {
 api.post('/planner/schedule', (req, res) => {
   const date = isoDate(req.body?.date, 'date', { required: true })
   const state = readState()
+  // Sample commitments are generated on the client and never persisted; when
+  // the user still has sample rows on screen, the planner respects them too.
+  const visibleSamples = Array.isArray(req.body?.sampleCommitments) ? req.body.sampleCommitments : []
+  const sampleCommitments = visibleSamples
+    .filter((c) => c && typeof c === 'object' && typeof c.id === 'string' && c.id.startsWith('sample-commitment-'))
+    .slice(0, 10)
+    .map((c) => ({
+      id: c.id,
+      title: String(c.title ?? 'Commitment').slice(0, 80),
+      days: Array.isArray(c.days) ? c.days.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) : [],
+      start: /^\d{2}:\d{2}$/.test(c.start) ? c.start : '08:00',
+      end: /^\d{2}:\d{2}$/.test(c.end) ? c.end : '09:00',
+      kind: String(c.kind ?? 'fixed').slice(0, 30),
+    }))
+    .filter((c) => timeToMinutes(c.end) > timeToMinutes(c.start))
   const { updates, placed, unscheduled } = buildDraftSchedule({
     tasks: state.tasks,
-    commitments: state.commitments,
+    commitments: [...state.commitments, ...sampleCommitments],
     date,
     dayStart: state.settings.dayStart,
     dayEnd: state.settings.dayEnd,
