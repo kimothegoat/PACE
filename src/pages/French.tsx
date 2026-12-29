@@ -106,7 +106,7 @@ export default function French() {
           <CardHeader
             title="Today's practice"
             subtitle="A short recommended routine based on what you have not finished yet."
-            icon={Sparkles}
+            icon={<Sparkles className="h-4 w-4" />}
           />
           {metrics.nextLessons.length ? (
             <div className="mt-4 space-y-2">
@@ -145,7 +145,7 @@ export default function French() {
           ) : (
             <div className="mt-4">
               <EmptyState
-                icon={CheckCircle2}
+                icon={<CheckCircle2 className="h-5 w-5" />}
                 title="Every lesson is complete"
                 description="Wonderful work. Replay a lesson below whenever you want to keep the phrases sharp — replays still add practice minutes."
               />
@@ -234,7 +234,7 @@ export default function French() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Completed lessons" subtitle="Your finished sessions, most recent first." icon={CheckCircle2} />
+          <CardHeader title="Completed lessons" subtitle="Your finished sessions, most recent first." icon={<CheckCircle2 className="h-4 w-4" />} />
           {completedList.length ? (
             <ul className="mt-4 space-y-2">
               {completedList.slice(0, 8).map(({ entry, lesson }) => (
@@ -255,7 +255,7 @@ export default function French() {
           ) : (
             <div className="mt-4">
               <EmptyState
-                icon={BookOpen}
+                icon={<BookOpen className="h-5 w-5" />}
                 title="No completed lessons yet"
                 description="Start any lesson above and mark it complete to see it here and in your Progress Centre."
               />
@@ -264,7 +264,7 @@ export default function French() {
         </Card>
 
         <Card>
-          <CardHeader title="Practice log" subtitle="Short sessions add up — every entry here is saved to your profile." icon={Timer} />
+          <CardHeader title="Practice log" subtitle="Short sessions add up — every entry here is saved to your profile." icon={<Timer className="h-4 w-4" />} />
           {practiceLog.length ? (
             <ul className="mt-4 space-y-2">
               {practiceLog.map((entry) => {

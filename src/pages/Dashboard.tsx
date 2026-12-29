@@ -78,14 +78,17 @@ export default function Dashboard() {
     )
     .slice(0, 3)
 
-  const timeline: TimelineItem[] = [
+  const timelineItems: TimelineItem[] = [
     ...todayTasks.map((task) => ({ key: `task-${task.id}`, start: task.start, task })),
     ...commitments.map((commitment) => ({
       key: `commitment-${commitment.id}`,
       start: commitment.start,
       commitment: { id: commitment.id, title: commitment.title, end: commitment.end, sample: commitment.sample },
     })),
-  ].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start) || (a.task ? -1 : 1))
+  ]
+  const timeline = timelineItems.sort(
+    (a, b) => timeToMinutes(a.start) - timeToMinutes(b.start) || (a.task ? -1 : 1),
+  )
 
   const firstName = state.profile.name.trim().split(/\s+/)[0] || ''
   const hello = greeting(now)

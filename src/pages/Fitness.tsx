@@ -23,10 +23,10 @@ export default function Fitness() {
 
   const { weekStart, days } = metrics
   const completedDays = days.filter((day) => day.completed)
-  const chartItems = days.map((day) => {
-    const workout = workoutById[day.id]
-    return { label: day.dayLabel.slice(0, 2), value: day.completed ? day.durationMin : 0 }
-  })
+  const chartItems = days.map((day) => ({
+    label: day.dayLabel.slice(0, 2),
+    value: day.completed ? day.durationMin : 0,
+  }))
   const chartMax = Math.max(30, ...days.map((day) => workoutById[day.id]?.durationMin ?? 0))
 
   return (
@@ -85,7 +85,7 @@ export default function Fitness() {
           <CardHeader
             title="Weekly activity"
             subtitle="Minutes logged per day. Empty bars are planned or rest days — nothing to catch up on."
-            icon={HeartPulse}
+            icon={<HeartPulse className="h-4 w-4" />}
             action={
               <span className="hidden items-center gap-1.5 rounded-full border border-line bg-base-soft px-3 py-1 text-[12px] text-muted sm:inline-flex">
                 <Coffee className="h-3.5 w-3.5 text-faint" /> Encouraging, never pressuring
@@ -93,7 +93,7 @@ export default function Fitness() {
             }
           />
           <div className="mt-5">
-            <BarChart items={chartItems} max={chartMax} height={150} tone="#38c793" />
+            <BarChart data={chartItems} max={chartMax} height={150} tone="#38c793" unit="m" />
           </div>
           {completedDays.length ? (
             <div className="mt-5 border-t border-line-soft pt-4">

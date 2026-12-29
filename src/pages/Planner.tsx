@@ -220,7 +220,7 @@ export default function Planner() {
         <CardHeader
           title="Describe it in plain language"
           subtitle="Times, durations, weekdays and categories are read locally on your device — then saved as an ordinary task."
-          icon={ListPlus}
+          icon={<ListPlus className="h-4 w-4" />}
         />
         <div className="mt-4 space-y-3">
           <TextArea

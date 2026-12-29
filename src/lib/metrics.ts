@@ -329,7 +329,7 @@ function balancedAreas(state: PaceState, week: string[]) {
   for (const [lessonId, record] of Object.entries(state.french.completedLessons)) {
     if (week.includes(record.completedAt.slice(0, 10)) && findLesson(lessonId)) areas.add('french')
   }
-  for (const [key, record] of Object.entries(state.fitness.completions)) {
+  for (const record of Object.values(state.fitness.completions)) {
     if (week.includes(record.completedAt.slice(0, 10))) areas.add('fitness')
   }
   return { count: areas.size, areas }
